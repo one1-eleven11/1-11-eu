@@ -32,6 +32,7 @@
         <a href="#slide-2" data-nav="slide-2">Haltung</a>
         <a href="#slide-3" data-nav="slide-3">Profil</a>
         <a href="#slide-4" data-nav="slide-4">Kontakt</a>
+        <a href="./posts/">Posts</a>
       </nav>
     </div>
   </header>
@@ -203,7 +204,9 @@
         if (counter) counter.textContent = slide.getAttribute('data-index') + ' / 04';
         dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
         navLinks.forEach(function (a) {
-          a.setAttribute('aria-current', a.getAttribute('data-nav') === slide.id ? 'true' : 'false');
+          var target = a.getAttribute('data-nav');
+          if (!target) return;
+          a.setAttribute('aria-current', target === slide.id ? 'true' : 'false');
         });
         var isHero = slide.id === 'slide-1';
         document.body.classList.toggle('theme-hero-light', isHero);

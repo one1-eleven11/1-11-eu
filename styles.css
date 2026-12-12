@@ -105,7 +105,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="true"] {
+.site-nav a[aria-current="true"],
+.site-nav a[aria-current="page"] {
   color: var(--silver);
 }
 
@@ -175,7 +176,8 @@ body.theme-hero-light .site-nav a {
 }
 
 body.theme-hero-light .site-nav a:hover,
-body.theme-hero-light .site-nav a[aria-current="true"] {
+body.theme-hero-light .site-nav a[aria-current="true"],
+body.theme-hero-light .site-nav a[aria-current="page"] {
   color: var(--ink-dark);
 }
 
@@ -860,13 +862,344 @@ body.theme-hero-light .slide-rail__dot.is-active {
   }
 }
 
-@media (max-width: 520px) {
-  .site-nav {
-    display: none;
+@media (max-width: 720px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 14px;
   }
 
+  .site-nav {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .site-nav a {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .slide--hero {
+    padding-top: 124px;
+  }
+
+  .legal-main {
+    padding-top: 148px;
+  }
+}
+
+@media (max-width: 520px) {
   .contact-list__item {
     flex-direction: column;
     gap: 8px;
   }
+}
+
+/* =========================================================
+   POSTS
+   ========================================================= */
+.posts-intro {
+  max-width: 920px;
+}
+
+.posts-title {
+  margin: 0 0 16px 0;
+  font-size: clamp(36px, 4.2vw, 56px);
+  font-weight: 200;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.posts-lead {
+  margin: 0;
+  max-width: 36em;
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.post-list {
+  max-width: 920px;
+  margin-top: 36px;
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 28px;
+  align-items: center;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+
+.post-card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.post-card time,
+.post__header time {
+  display: block;
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--silver);
+}
+
+.post-card h2 {
+  margin: 0 0 12px 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.post-card h2 a:hover {
+  color: var(--silver);
+}
+
+.post-card p {
+  margin: 0 0 16px 0;
+  max-width: 62ch;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.post-card__more {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.post-card__more:hover {
+  color: var(--ink);
+}
+
+.post-card__media img {
+  display: block;
+  width: 200px;
+  height: 132px;
+  object-fit: cover;
+}
+
+.post {
+  max-width: 760px;
+}
+
+.post__header h1 {
+  margin: 0 0 14px 0;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 200;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.post__header time {
+  margin-bottom: 28px;
+}
+
+.post-hero {
+  margin: 0 0 36px 0;
+}
+
+.post-hero img,
+.post-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.post-hero figcaption,
+.post-body figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+.post-body p,
+.post-body li {
+  margin: 0 0 1.15em 0;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--ink);
+}
+
+.post-body h2 {
+  margin: 2.1em 0 0.85em 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.post-body a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--silver-soft);
+  overflow-wrap: anywhere;
+}
+
+.post-body a:hover,
+.post-hero a:hover {
+  color: var(--silver);
+}
+
+.post-body strong {
+  font-weight: 600;
+}
+
+.post-body blockquote {
+  margin: 1.6em 0 1.7em 0;
+  padding: 2px 0 2px 22px;
+  border-left: 2px solid var(--silver);
+}
+
+.post-body blockquote p:last-of-type {
+  margin-bottom: 0;
+}
+
+.post-body blockquote cite,
+.post-body blockquote footer {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.post-body ul {
+  margin: 0 0 1.2em 0;
+  padding-left: 1.2em;
+}
+
+.post-body li::marker {
+  color: var(--silver);
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+
+.post-body figure {
+  margin: 1.8em 0;
+}
+
+.post-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.post-pager__newer {
+  grid-column: 1;
+}
+
+.post-pager__older {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-pager__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.post-pager__title {
+  display: block;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.post-pager a:hover .post-pager__title {
+  color: var(--silver);
+}
+
+@media (max-width: 720px) {
+  .post-card,
+  .post-card--text {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .post-card__media {
+    order: -1;
+  }
+
+  .post-card__media img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .post-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .post-pager__newer,
+  .post-pager__older {
+    grid-column: auto;
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   LITERATUR
+   ========================================================= */
+.book {
+  max-width: 760px;
+  padding: 36px 0 12px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 120px;
+}
+
+.book:last-child {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.book h2 {
+  margin: 0 0 18px 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.book__author {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
 }

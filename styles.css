@@ -1170,3 +1170,36 @@ body.theme-hero-light .slide-rail__dot.is-active {
     text-align: left;
   }
 }
+
+/* =========================================================
+   LITERATUR
+   ========================================================= */
+.book {
+  max-width: 760px;
+  padding: 36px 0 12px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 120px;
+}
+
+.book:last-child {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.book h2 {
+  margin: 0 0 18px 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.book__author {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}

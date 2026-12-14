@@ -1104,6 +1104,113 @@ body.theme-hero-light .slide-rail__dot.is-active {
   margin: 1.8em 0;
 }
 
+/* Local video still: no third-party embed, script, or hotlink. */
+.post-body .video-preview {
+  margin: 1.5em 0 0.85em;
+}
+
+.video-preview__link {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--bg-elev);
+  aspect-ratio: 16 / 9;
+}
+
+.post-body .video-preview__link {
+  border-bottom: 0;
+  color: var(--ink);
+}
+
+.post-body .video-preview__link:hover,
+.post-body .video-preview__link:focus,
+.post-body .video-preview__link:focus-visible {
+  border-bottom: 0;
+  color: var(--silver);
+}
+
+.video-preview__link:focus {
+  outline: none;
+}
+
+.video-preview__link:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 3px;
+}
+
+.video-preview__link picture {
+  display: block;
+  height: 100%;
+}
+
+.video-preview__link img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.video-preview__link:hover img,
+.video-preview__link:focus-visible img {
+  transform: scale(1.015);
+  filter: brightness(1.05);
+}
+
+.video-preview__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(243, 242, 238, 0.55);
+  border-radius: 50%;
+  background: rgba(13, 15, 17, 0.42);
+  color: inherit;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.video-preview__play svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+.video-preview__link:hover .video-preview__play,
+.video-preview__link:focus-visible .video-preview__play {
+  background: rgba(13, 15, 17, 0.72);
+  border-color: var(--silver);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+@media (max-width: 520px) {
+  .video-preview__play {
+    width: 48px;
+    height: 48px;
+  }
+
+  .video-preview__play svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-preview__link img,
+  .video-preview__play {
+    transition: none;
+  }
+}
+
 .post-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;

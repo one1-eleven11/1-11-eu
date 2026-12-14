@@ -765,10 +765,33 @@ body.theme-hero-light .slide-rail__dot.is-active {
 .legal-card a {
   color: var(--ink);
   border-bottom: 1px solid var(--silver-soft);
+  overflow-wrap: anywhere;
 }
 
 .legal-card a:hover {
   color: var(--silver);
+}
+
+.legal-card ul {
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+}
+
+.legal-card li {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--ink-muted);
+}
+
+.legal-card li:last-child {
+  margin-bottom: 0;
+}
+
+.legal-card strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* =========================================================

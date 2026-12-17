@@ -1082,6 +1082,25 @@ body.theme-hero-light .slide-rail__dot.is-active {
   color: var(--silver);
 }
 
+.post-body h3 {
+  margin: 1.55em 0 0.65em 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.post-body h2 + h3 {
+  margin-top: 0.35em;
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: 0.55em;
+  margin-bottom: 0.25em;
+}
+
 .post-body a {
   color: var(--ink);
   border-bottom: 1px solid var(--silver-soft);
